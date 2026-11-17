@@ -1,0 +1,4 @@
+repository "drone test/drone test@5772980659789@cloud"
+  path "/"
+    br "/main"
+    co "/main"
