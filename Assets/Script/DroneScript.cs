@@ -15,6 +15,14 @@ public class DroneScript : MonoBehaviour
     private float rmass;
     private float load=0f;
     public float loadSpeed=30f;
+    private float actualThrust;
+    private float tiltAngle;
+    private float theoreticalThrust;
+    private float prevVelocity;
+    private float prevBoxMass;
+    private float acceleration;
+    private float minAcceleration;
+    private float measureTime;
     void Start()
     {
         rb=GetComponent<Rigidbody>();
@@ -75,6 +83,24 @@ public class DroneScript : MonoBehaviour
                 }
             }
         }
+        acceleration=(rb.linearVelocity.y-prevVelocity)/Time.fixedDeltaTime;
+        prevVelocity=rb.linearVelocity.y;
+        if(boxmass>prevBoxMass)
+        {
+            minAcceleration=0f;
+            measureTime=1f;
+            Debug.Log("Attached crate mass: "+boxmass+" kg");
+        }
+        if(measureTime>0f)
+        {
+            minAcceleration=Mathf.Min(minAcceleration,acceleration);
+            measureTime-=Time.fixedDeltaTime;
+            if(measureTime<=0f)
+            {
+                Debug.Log("Maximum downward acceleration: "+minAcceleration.ToString("F4")+" m/s²");
+            }
+        }
+        prevBoxMass=boxmass;
         load=Mathf.MoveTowards(load,boxmass,loadSpeed*Time.fixedDeltaTime);
         float tmass=rb.mass+rmass+load;
         float thrust=tmass*grav/cos;
@@ -91,5 +117,19 @@ public class DroneScript : MonoBehaviour
         }
         thrust=Mathf.Max(0f,thrust);
         rb.AddForce(up*thrust);
+        actualThrust=thrust;
+        tiltAngle=Vector3.Angle(up,Vector3.up);
+        theoreticalThrust=tmass*grav/cos;
+    }
+    [ContextMenu("Measure Drone")]
+    void MeasureDrone()
+    {
+        Debug.Log("Target altitude: "+altitude.ToString("F4")+" m");
+        Debug.Log("Actual altitude: "+rb.position.y.ToString("F4")+" m");
+        Debug.Log("Altitude error: "+Mathf.Abs(altitude-rb.position.y).ToString("F4")+" m");
+        Debug.Log("Tilt angle: "+tiltAngle.ToString("F2")+" degrees");
+        Debug.Log("Theoretical thrust: "+theoreticalThrust.ToString("F2")+" N");
+        Debug.Log("Actual thrust: "+actualThrust.ToString("F2")+" N");
+        Debug.Log("Vertical velocity: "+rb.linearVelocity.y.ToString("F4")+" m/s");
     }
 }

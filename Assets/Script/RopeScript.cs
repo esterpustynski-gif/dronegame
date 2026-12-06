@@ -87,4 +87,14 @@ public class RopeScript : MonoBehaviour
             line[i].SetPosition(1,points[i+1].position);
         }
     }
+    [ContextMenu("Measure Rope")]
+    void MeasureRope()
+    {
+        float top=Vector3.Distance(points[0].position,points[1].position);
+        float bottom=Vector3.Distance(points[points.Length-2].position,points[points.Length-1].position);
+        Debug.Log("Top spring length: "+top.ToString("F5")+" m");
+        Debug.Log("Bottom spring length: "+bottom.ToString("F5")+" m");
+        Debug.Log("Top extension: "+(top-len).ToString("F5")+" m");
+        Debug.Log("Bottom extension: "+(bottom-len).ToString("F5")+" m");
+    }
 }
