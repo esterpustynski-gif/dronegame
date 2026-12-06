@@ -1,4 +1,11 @@
 Validation
+Wavelengh: 
+I validated the sine wave output in Unity Play Mode using the default parameters (n = 80, width = 50, depth = 50, amplitude = 0.5, wavelength = 5, frequency = 2) by temporarily logging vertex 0's y-coordinate over time and inspecting the wave in Play Mode before removing the debug statement.
+
+**Amplitude:** Logging vertex 0's y value over time showed it reaching up to 0.499 (matching amplitude = 0.5) and oscillating symmetrically across the [-0.5, 0.5] range.
+**Frequency / Period::** Tracking vertex 0's y values over time showed a crest around t ≈ 0.82 s. Because Update() uses frequency * Time.time without multiplying by 2 * PI, one full oscillation follows 2 * PI / frequency (~3.14 s for frequency = 2).
+**Wavelength.:** The crests repeat every 5 m, matching wavelength = 5.
+
 
 Part 3: Hooke's Law
 

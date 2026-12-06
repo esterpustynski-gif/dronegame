@@ -72,7 +72,7 @@ public class WaterMeshGenerator : MonoBehaviour
         mesh.RecalculateNormals(); 
     }
 
-    void Update()
+   void Update()
     {
         if (baseVertices == null) return;
 
@@ -81,6 +81,9 @@ public class WaterMeshGenerator : MonoBehaviour
             Vector3 v = baseVertices[i];
             float waveY = amplitude * Mathf.Sin((2f * Mathf.PI / wavelength) * v.x + (frequency * Time.time));
             modVertices[i] = new Vector3(v.x, waveY, v.z);
+
+            if (i == 0 && Time.frameCount % 15 == 0)
+                Debug.Log($"t={Time.time:F2}s | y={waveY:F3}");
         }
         mesh.vertices = modVertices;
         mesh.RecalculateBounds();

@@ -67,6 +67,6 @@
         "*.sln": "*.csproj",
         "*.slnx": "*.csproj"
     },
-    "dotnet.defaultSolution": "dronegame.slnx",
+    "dotnet.defaultSolution": "drone test.slnx",
     "dotnet.enableWorkspaceBasedDevelopment": false
 }
